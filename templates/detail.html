@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>{{ car.car_name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>{{ car.car_name }}</h1>
+
+    <p>台灣熱銷50款汽車排行榜</p>
+
+</header>
+
+
+<div class="container">
+
+    <div class="detail-card">
+
+        <h2>🚗 車輛基本資料</h2>
+
+        <table>
+
+            <tr>
+                <th>排名</th>
+                <td>No. {{ car.ranking }}</td>
+            </tr>
+
+            <tr>
+                <th>品牌</th>
+                <td>{{ car.brand }}</td>
+            </tr>
+
+            <tr>
+                <th>車型</th>
+                <td>{{ car.car_name }}</td>
+            </tr>
+
+            <tr>
+                <th>車款類型</th>
+                <td>{{ car.car_type }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <div class="detail-card">
+
+        <h2>🤖 AI 車評摘要</h2>
+
+        <ul>
+
+            {% for item in ai_summary %}
+
+            <li>
+
+                {{ item }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <div class="detail-card">
+
+        <h2>📺 YouTube 車評影片</h2>
+
+        {% if videos %}
+
+            {% for video in videos %}
+
+            <div class="video-card">
+
+                <h3>
+
+                    {{ video.title }}
+
+                </h3>
+
+                <a
+                    href="{{ video.link }}"
+                    target="_blank"
+                >
+
+                    ▶ 前往 YouTube 觀看
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+
+                目前尚未找到此車款的 YouTube 車評。
+
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="back-home">
+
+        <a href="{{ url_for('home') }}">
+
+            ← 回首頁
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+```

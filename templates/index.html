@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <title>台灣熱銷50款汽車排行榜</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <h1>🏆 台灣熱銷50款汽車排行榜</h1>
+
+    <p>
+        Taiwan Top 50 Best-Selling Cars Platform
+    </p>
+
+</header>
+
+
+<div class="container">
+
+    <div class="search-box">
+
+        <form action="/" method="GET">
+
+            <label>
+
+                品牌搜尋：
+
+            </label>
+
+            <select name="brand">
+
+                <option value="">全部品牌</option>
+
+                {% for brand in brands %}
+
+                <option
+                    value="{{ brand }}"
+                    {% if brand==selected_brand %}
+                    selected
+                    {% endif %}
+                >
+
+                    {{ brand }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+
+                搜尋
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="car-grid">
+
+        {% for car in cars %}
+
+        <div class="car-card">
+
+            <div class="rank">
+
+                No.{{ car.ranking }}
+
+            </div>
+
+            <h2>
+
+                {{ car.car_name }}
+
+            </h2>
+
+            <p>
+
+                <strong>品牌：</strong>
+
+                {{ car.brand }}
+
+            </p>
+
+            <p>
+
+                <strong>車款類型：</strong>
+
+                {{ car.car_type }}
+
+            </p>
+
+            <a
+                class="detail-button"
+                href="{{ url_for('car_detail', ranking=car.ranking) }}"
+            >
+
+                查看規格與車評
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+```
